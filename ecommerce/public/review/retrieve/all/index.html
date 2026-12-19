@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Reviews</title>
+</head>
+<body>
+
+    <h1>HydroMax Shop</h1>
+
+    <p>Welcome, <span id="navUsername"></span></p>
+
+    <a href="/product/retrieve">Our Products</a>
+    <a href="/review/create">Write a Review</a>
+
+    <h2>My Reviews</h2>
+
+    <p id="message"></p>
+
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Rating</th>
+                <th>Review</th>
+                <th>Last Updated</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="reviewList"></tbody>
+    </table>
+
+    <script src="/review/retrieve/all/script.js"></script>
+
+</body>
+</html>
