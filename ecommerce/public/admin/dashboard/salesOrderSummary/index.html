@@ -56,7 +56,7 @@
       <div class="page-title-bar">
         <div>
           <h1 class="page-title">Sales Order Summary</h1>
-          <p class="page-subtitle">Filter, sort and analyse sales data across all orders</p>
+          <p class="page-subtitle">Filter, sort and analyse sales data across completed orders</p>
         </div>
         <div class="title-actions">
           <button class="btn-export" onclick="exportCSV()">⬇ Export CSV</button>
@@ -69,7 +69,7 @@
           <div class="stat-icon" style="background:#e8f4fd;">📋</div>
           <div class="stat-info">
             <div class="stat-value" id="statTotalOrders">–</div>
-            <div class="stat-label">Total Orders</div>
+            <div class="stat-label">Total Quantity Sold</div>
           </div>
         </div>
         <div class="stat-card">
@@ -83,14 +83,14 @@
           <div class="stat-icon" style="background:#fff3cd;">👤</div>
           <div class="stat-info">
             <div class="stat-value" id="statTotalCustomers">–</div>
-            <div class="stat-label">Customers</div>
+            <div class="stat-label">Product Categories</div>
           </div>
         </div>
         <div class="stat-card">
           <div class="stat-icon" style="background:#f8d7da;">📈</div>
           <div class="stat-info">
             <div class="stat-value" id="statAvgOrder">–</div>
-            <div class="stat-label">Avg Order Value</div>
+            <div class="stat-label">Average Revenue per Unit</div>
           </div>
         </div>
       </div>
@@ -107,22 +107,24 @@
         <div class="filter-grid">
 
           <!-- Start Date -->
-          <div class="filter-group">
+          <div class="filter-group" style="display:none;">
             <label class="filter-label">Start Date</label>
             <input
               type="date"
               id="startDate"
               class="filter-input"
+              disabled
             />
           </div>
 
           <!-- End Date -->
-          <div class="filter-group">
+          <div class="filter-group" style="display:none;">
             <label class="filter-label">End Date</label>
             <input
               type="date"
               id="endDate"
               class="filter-input"
+              disabled
             />
           </div>
 
@@ -151,10 +153,8 @@
           <div class="filter-group">
             <label class="filter-label">Sort By</label>
             <select id="sortBy" class="filter-input">
-              <option value="order_date">Order Date (Latest First)</option>
-              <option value="total_amount">Total Amount (Highest First)</option>
-              <option value="customer_name">Customer Name (A–Z)</option>
-              <option value="status">Status</option>
+              <option value="sales">Total Sales (Highest First)</option>
+              <option value="quantity">Total Quantity (Highest First)</option>
             </select>
           </div>
 
@@ -171,11 +171,8 @@
           <!-- Status Filter -->
           <div class="filter-group">
             <label class="filter-label">Order Status</label>
-            <select id="statusFilter" class="filter-input">
-              <option value="">All Statuses</option>
+            <select id="statusFilter" class="filter-input" disabled>
               <option value="COMPLETED">Completed</option>
-              <option value="PACKING">Packing</option>
-              <option value="CANCELLED">Cancelled</option>
             </select>
           </div>
 
@@ -203,21 +200,14 @@
           <table class="data-table" id="summaryTable">
             <thead>
               <tr>
-                <th>Order ID</th>
-                <th>Order Date</th>
-                <th>Customer Name</th>
-                <th>Gender</th>
-                <th>Product Name</th>
-                <th>Category</th>
-                <th>Qty</th>
-                <th>Unit Price</th>
-                <th>Total Amount</th>
-                <th>Status</th>
+                <th>Product Type</th>
+                <th>Total Quantity</th>
+                <th>Total Sales</th>
               </tr>
             </thead>
             <tbody id="summaryTableBody">
               <tr>
-                <td colspan="10" class="table-placeholder">
+                <td colspan="3" class="table-placeholder">
                   <div class="placeholder-content">
                     <div class="placeholder-icon">📊</div>
                     <p>Use the filters above and click <strong>Search</strong> to load data.</p>
